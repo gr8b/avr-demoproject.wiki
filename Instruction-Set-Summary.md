@@ -32,43 +32,41 @@ SBRC |Rr, b |Skip if Bit in Register Cleared if (Rr(b)=0) |PC ← PC + 2 or 3 |N
 SBRS |Rr, b |Skip if Bit in Register is Set if (Rr(b)=1) |PC ← PC + 2 or 3 |None |1/2
 SBIC |P, b |Skip if Bit in I/O Register Cleared if (P(b)=0) |PC ← PC + 2 or 3 |None |1/2
 SBIS |P, b |Skip if Bit in I/O Register is Set if (P(b)=1) |PC ← PC + 2 or 3 |None |1/2
-BRBS |s, k Branch if Status Flag Set if (SREG(s) = 1) then PC←PC + k + 1 None 1/2
-BRBC |s, k Branch if Status Flag Cleared if (SREG(s) = 0) then PC←PC + k + 1 None 1/2
-BREQ |k Branch if Equal if (Z = 1) then PC ← PC + k + 1 None 1/2
-BRNE |k Branch if Not Equal if (Z = 0) then PC ← PC + k + 1 None 1/2
-BRCS |k Branch if Carry Set if (C = 1) then PC ← PC + k + 1 None 1/2
-BRCC |k Branch if Carry Cleared if (C = 0) then PC ← PC + k + 1 None 1/2
-BRSH |k Branch if Same or Higher if (C = 0) then PC ← PC + k + 1 None 1/2
-BRLO |k Branch if Lower if (C = 1) then PC ← PC + k + 1 None 1/2
-BRMI |k Branch if Minus if (N = 1) then PC ← PC + k + 1 None 1/2
-BRPL |k Branch if Plus if (N = 0) then PC ← PC + k + 1 None 1/2
-BRGE |k Branch if Greater or Equal, Signed if (N ⊕ V= 0) then PC ← PC + k + 1 None 1/2
-BRLT |k Branch if Less Than Zero, Signed if (N ⊕ V= 1) then PC ← PC + k + 1 None 1/2
-BRHS |k Branch if Half Carry Flag Set if (H = 1) then PC ← PC + k + 1 None 1/2
-BRHC |k Branch if Half Carry Flag Cleared if (H = 0) then PC ← PC + k + 1 None 1/2
-BRTS |k Branch if T Flag Set if (T = 1) then PC ← PC + k + 1 None 1/2
-BRTC |k Branch if T Flag Cleared if (T = 0) then PC ← PC + k + 1 None 1/2
-BRVS |k Branch if Overflow Flag is Set if (V = 1) then PC ← PC + k + 1 None 1/2
-BRVC |k Branch if Overflow Flag is Cleared if (V = 0) then PC ← PC + k + 1 None 1/2
-BRIE |k Branch if Interrupt Enabled if ( I = 1) then PC ← PC + k + 1 None 1/2
-BRID |k Branch if Interrupt Disabled if ( I = 0) then PC ← PC + k + 1 None 1/2
-DATA TRANSFER INSTRUCTIONS
-LD Rd,Z Load Register Indirect Rd ← (Z) None 2
-ST Z,Rr Store Register Indirect (Z) ← Rr None 2
-MOV Rd, Rr Move Between Registers Rd ← Rr None 1
-LDI Rd, K Load Immediate Rd ← K None 1
-IN Rd, P In Port Rd ← P None 1
-OUT P, Rr Out Port P ← Rr None 1
-LPM Load Program Memory R0 ← (Z) None 3
-BIT AND BIT-TEST INSTRUCTIONS
-SBI P,b Set Bit in I/O Register I/O(P,b) ← 1 None 2
-CBI P,b Clear Bit in I/O Register I/O(P,b) ← 0 None 2
-LSL Rd Logical Shift Left Rd(n+1) ← Rd(n), Rd(0) ← 0 Z,C,N,V 1
-LSR Rd Logical Shift Right Rd(n) ← Rd(n+1), Rd(7) ← 0 Z,C,N,V 1
-ROL Rd Rotate Left Through Carry Rd(0) ← C, Rd(n+1) ← Rd(n), C ← Rd(7) Z,C,N,V 1
-ROR Rd Rotate Right Through Carry Rd(7) ← C, Rd(n) ← Rd(n+1), C ← Rd(0) Z,C,N,V 1
-ASR Rd Arithmetic Shift Right Rd(n) ← Rd(n+1), n = 0..6 Z,C,N,V 1
-SWAP Rd Swap Nibbles Rd(3..0) ← Rd(7..4), Rd(7..4) ← Rd(3..0) None 1
+BRBS |s, k |Branch if Status Flag Set if (SREG(s) = 1) then |PC←PC + k + 1 |None |1/2
+BRBC |s, k |Branch if Status Flag Cleared if (SREG(s) = 0) then |PC←PC + k + 1 |None |1/2
+BREQ |k |Branch if Equal if (Z = 1) then |PC ← PC + k + 1 |None |1/2
+BRNE |k |Branch if Not Equal if (Z = 0) then |PC ← PC + k + 1 |None |1/2
+BRCS |k |Branch if Carry Set if (C = 1) then |PC ← PC + k + 1 |None |1/2
+BRCC |k |Branch if Carry Cleared if (C = 0) then |PC ← PC + k + 1 |None |1/2
+BRSH |k |Branch if Same or Higher if (C = 0) then |PC ← PC + k + 1 |None |1/2
+BRLO |k |Branch if Lower if (C = 1) then |PC ← PC + k + 1 |None |1/2
+BRMI |k |Branch if Minus if (N = 1) then |PC ← PC + k + 1 |None |1/2
+BRPL |k |Branch if Plus if (N = 0) then |PC ← PC + k + 1 |None |1/2
+BRGE |k |Branch if Greater or Equal, Signed if (N ⊕ V= 0) then |PC ← PC + k + 1 |None |1/2
+BRLT |k |Branch if Less Than Zero, Signed if (N ⊕ V= 1) then |PC ← PC + k + 1 |None |1/2
+BRHS |k |Branch if Half Carry Flag Set if (H = 1) then |PC ← PC + k + 1 |None |1/2
+BRHC |k |Branch if Half Carry Flag Cleared if (H = 0) then |PC ← PC + k + 1 |None |1/2
+BRTS |k |Branch if T Flag Set if (T = 1) then |PC ← PC + k + 1 |None |1/2
+BRTC |k |Branch if T Flag Cleared if (T = 0) then |PC ← PC + k + 1 |None |1/2
+BRVS |k |Branch if Overflow Flag is Set if (V = 1) then |PC ← PC + k + 1 |None |1/2
+BRVC |k |Branch if Overflow Flag is Cleared if (V = 0) then |PC ← PC + k + 1 |None |1/2
+BRIE |k |Branch if Interrupt Enabled if ( I = 1) then |PC ← PC + k + 1 |None |1/2
+BRID |k |Branch if Interrupt Disabled if ( I = 0) then |PC ← PC + k + 1 |None |1/2
+LD |Rd,Z |Load Register Indirect |Rd ← (Z) |None |2
+ST |Z,Rr |Store Register Indirect |(Z) ← Rr |None |2
+MOV |Rd, Rr |Move Between Registers Rd ← Rr |None |1
+LDI |Rd, K |Load Immediate |Rd ← K |None |1
+IN |Rd, P |In Port |Rd ← P |None |1
+OUT |P, Rr |Out Port |P ← Rr |None |1
+LPM ||Load Program Memory |R0 ← (Z) |None |3
+SBI |P,b |Set Bit in I/O Register |I/O(P,b) ← 1 |None |2
+CBI |P,b |Clear Bit in I/O Register |I/O(P,b) ← 0 |None |2
+LSL |Rd |Logical Shift Left |Rd(n+1) ← Rd(n), Rd(0) ← 0 |Z,C,N,V |1
+LSR |Rd |Logical Shift Right |Rd(n) ← Rd(n+1), Rd(7) ← 0 |Z,C,N,V |1
+ROL |Rd |Rotate Left Through Carry |Rd(0) ← C, Rd(n+1) ← Rd(n), C ← Rd(7) |Z,C,N,V |1
+ROR |Rd |Rotate Right Through Carry |Rd(7) ← C, Rd(n) ← Rd(n+1), C ← Rd(0) |Z,C,N,V |1
+ASR |Rd |Arithmetic Shift Right |Rd(n) ← Rd(n+1), n = 0..6 |Z,C,N,V |1
+SWAP |Rd |Swap Nibbles |Rd(3..0) ← Rd(7..4), Rd(7..4) ← Rd(3..0) |None |1
 BSET s Flag Set SREG(s) ← 1 SREG(s) 1
 BCLR s Flag Clear SREG(s) ← 0 SREG(s) 1
 BST Rr, b Bit Store from Register to T T ← Rr(b) T 1
